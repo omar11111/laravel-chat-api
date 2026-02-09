@@ -94,7 +94,6 @@ class ChatTest extends TestCase
         $user = User::factory()->create();
         $other = User::factory()->create();
 
-        // إنشاء 3 رسائل
         Message::factory()->count(3)->create([
             'sender_id' => $user->id,
             'receiver_id' => $other->id
@@ -107,8 +106,6 @@ class ChatTest extends TestCase
                 'status' => 'success',
             ]);
 
-        // بما أننا نستخدم paginate، الرسائل ستكون داخل data.data
-        // لأن التريت يضع نتيجة paginate بالكامل داخل مفتاح data
         $this->assertCount(3, $response->json('data.data'));
     }
 }
